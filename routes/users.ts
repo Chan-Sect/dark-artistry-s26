@@ -8,7 +8,8 @@ const router = express.Router()
 
 const ALL: RequestHandler = async (_, res) =>
 {
-    const users = await User.find()
+    const { from, to, sort } = res.locals.query
+    const users = await User.find({ from, to, sort })
     res.json(users)
 }
 
@@ -71,7 +72,7 @@ const DELETE: DataHandler<User> = async (_, res) =>
 }
 
 
-router.get('/', ALL)
+router.get('/', ...middleware.ALL, ALL)
 router.get('/:id', ...middleware.ONE, ONE)
 router.post('/', POST)
 router.patch('/:id', ...middleware.PATCH, PATCH)
