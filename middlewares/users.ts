@@ -13,11 +13,9 @@ const getRange: RequestHandler = (req, res, next) =>
 const getSort: RequestHandler = (req, res, next) =>
 {
     const { sort } = req.query
-    let order = sort?.toString().split('-')[1] || 'asc'
-    let by = sort?.toString().split('-')[0] || 'updateTime'
-    // if (!sort['time']) sort = { ...sort, time: -1 }
-
-    res.locals.query = { ...res.locals.query, sort: { updateTime: -1, [by]: order === 'asc' ? 1 : 0 } }
+    let order = sort?.toString().split('-')[1] || 'desc'
+    let by = sort?.toString().split('-')[0] || 'createTime'
+    res.locals.query = { ...res.locals.query, sort: { createTime: -1, updateTime: -1, [by]: order === 'asc' ? 1 : -1 } }
     next()
 
 }

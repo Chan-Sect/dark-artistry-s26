@@ -78,6 +78,9 @@ const onNotFound: RequestHandler = (req, _, next) =>
 const onError: ErrorRequestHandler = (err, req, res, _) =>
 {
     const {message, code, error} = err
+
+    console.log(err)
+
     res.status(code || 500)
 
     if (req.accepts('html')) res.render('error', { message, code, stack: err.stack })
